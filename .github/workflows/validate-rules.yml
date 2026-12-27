@@ -1,0 +1,24 @@
+name: Validate detection rules
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install sigma-cli
+        run: pip install sigma-cli
+
+      - name: Check Sigma rules
+        run: sigma check rules/
+
+      - name: Check Wazuh XML is well-formed
+        run: python -c "import xml.etree.ElementTree as ET; ET.parse('wazuh/local_rules.xml'); print('XML OK')"
