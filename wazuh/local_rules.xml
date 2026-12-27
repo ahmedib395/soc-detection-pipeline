@@ -1,0 +1,11 @@
+<group name="soc_detection">
+  <rule id="100001" level="10">
+    <if_group>sysmon_eid1_detections</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)powershell\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s-(enc|ec|encodedcommand)\s</field>
+    <description>T1059.001: Suspicious encoded PowerShell command</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+</group>
