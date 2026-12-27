@@ -1,0 +1,21 @@
+title: Registry Run Key Persistence
+id: 3f1a9c2e-7b4d-4e8a-9c01-5d2e8f6a1b03
+status: experimental
+description: Detects values written to Run or RunOnce keys, which make a program start automatically at logon.
+author: Ahmed
+date: 2026/12/27
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains:
+      - '\CurrentVersion\Run\'
+      - '\CurrentVersion\RunOnce\'
+  condition: selection
+falsepositives:
+  - Legitimate software that registers autostart entries during installation
+level: high
+tags:
+  - attack.persistence
+  - attack.t1547.001

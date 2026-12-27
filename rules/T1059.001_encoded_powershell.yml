@@ -1,0 +1,24 @@
+title: Suspicious Encoded PowerShell Command
+id: 3f1a9c2e-7b4d-4e8a-9c01-5d2e8f6a1b01
+status: experimental
+description: Detects powershell.exe launched with an encoded command, a common way to hide payloads.
+author: Ahmed
+date: 2026/12/27
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\powershell.exe'
+  selection_flags:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -ec '
+      - ' -encodedcommand '
+  condition: selection_image and selection_flags
+falsepositives:
+  - Administrative scripts that use encoded commands (uncommon)
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001

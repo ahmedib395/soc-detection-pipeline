@@ -1,0 +1,19 @@
+title: Network Connection Discovery with netstat
+id: 3f1a9c2e-7b4d-4e8a-9c01-5d2e8f6a1b05
+status: experimental
+description: Detects netstat.exe used to list active network connections, a common reconnaissance step after gaining access.
+author: Ahmed
+date: 2026/12/27
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\netstat.exe'
+  condition: selection_image
+falsepositives:
+  - Administrators troubleshooting network issues
+level: low
+tags:
+  - attack.discovery
+  - attack.t1049

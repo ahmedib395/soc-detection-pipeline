@@ -1,0 +1,26 @@
+title: Local Account and Group Discovery with net.exe
+id: 3f1a9c2e-7b4d-4e8a-9c01-5d2e8f6a1b02
+status: experimental
+description: Detects net.exe or net1.exe used to list local users or groups, common early reconnaissance.
+author: Ahmed
+date: 2026/12/27
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_query:
+    CommandLine|contains:
+      - ' user'
+      - ' localgroup'
+      - ' group '
+  condition: selection_image and selection_query
+falsepositives:
+  - Administrators running account reports or login scripts
+level: medium
+tags:
+  - attack.discovery
+  - attack.t1087.001

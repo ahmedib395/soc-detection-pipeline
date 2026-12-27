@@ -1,0 +1,21 @@
+title: Scheduled Task Created from Command Line
+id: 3f1a9c2e-7b4d-4e8a-9c01-5d2e8f6a1b04
+status: experimental
+description: Detects schtasks.exe used to create a scheduled task, a common persistence and execution method.
+author: Ahmed
+date: 2026/12/27
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\schtasks.exe'
+  selection_create:
+    CommandLine|contains: '/create'
+  condition: selection_image and selection_create
+falsepositives:
+  - Software installers and administrators creating scheduled maintenance tasks
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.005
