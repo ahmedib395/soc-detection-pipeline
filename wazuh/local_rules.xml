@@ -21,9 +21,8 @@
   </rule>
 
   <rule id="100003" level="10">
-    <if_group>sysmon_eid13_detections</if_group>
-    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\CurrentVersion\\Run(Once)?\\</field>
-    <description>T1547.001: Run key persistence</description>
+    <if_sid>92302</if_sid>
+    <description>T1547.001: Run key persistence (built on built-in 92302)</description>
     <mitre>
       <id>T1547.001</id>
     </mitre>
